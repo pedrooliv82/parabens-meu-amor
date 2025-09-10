@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Feliz Aniversário ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(to bottom, #ff7eb9, #ff758c);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      font-family: 'Arial', sans-serif;
+      color: white;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 50px;
+      text-shadow: 2px 2px 8px #ff0055;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 22px;
+      max-width: 600px;
+      margin-bottom: 20px;
+    }
+
+    img {
+      width: 300px;
+      border-radius: 20px;
+      box-shadow: 0px 0px 20px white;
+      margin-bottom: 30px;
+    }
+
+    .coracao {
+      position: absolute;
+      color: #ff3366;
+      font-size: 20px;
+      animation: cair 6s linear infinite;
+    }
+
+    @keyframes cair {
+      0% { transform: translateY(-10%); opacity: 1; }
+      100% { transform: translateY(110vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h1>🎂 Feliz Aniversário, meu amor! 🎉</h1>
+  <p>Que seu dia seja tão especial quanto você é para mim 💕<br>
+     Obrigado por existir e fazer parte da minha vida. Te amo! ❤️</p>
+
+  <!-- Foto -->
+  <img src="foto.jpg" alt="Nós dois">
+
+  <!-- Música de fundo -->
+  <audio autoplay loop>
+    <source src="musica.mp3" type="audio/mpeg">
+    Seu navegador não suporta áudio.
+  </audio>
+
+  <script>
+    function criarCoracao() {
+      const coracao = document.createElement("div");
+      coracao.classList.add("coracao");
+      coracao.innerHTML = "❤️";
+      coracao.style.left = Math.random() * 100 + "vw";
+      coracao.style.fontSize = Math.random() * 20 + 15 + "px";
+      coracao.style.animationDuration = (Math.random() * 3 + 3) + "s";
+      document.body.appendChild(coracao);
+
+      setTimeout(() => {
+        coracao.remove();
+      }, 6000);
+    }
+
+    setInterval(criarCoracao, 300);
+  </script>
+</body>
+</html>
+<button id="playMusica" style="
+    padding: 10px 20px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    background-color: #ff4081;
+    color: white;
+    cursor: pointer;
+    margin-top: 20px;
+">▶️ Tocar música</button>
+
+<script>
+  const musica = document.getElementById("musica");
+  const playBtn = document.getElementById("playMusica");
+
+  playBtn.addEventListener("click", () => {
+    musica.play();
+    musica.volume = 1.0; // Volume máximo
+    playBtn.style.display = "none"; // Esconde o botão depois de clicar
+  });
+</script>
